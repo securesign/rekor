@@ -447,8 +447,8 @@ github.com/sigstore/sigstore/pkg/signature/kms/azure v1.10.11 h1:+ptibJBLdyd7GnY
 github.com/sigstore/sigstore/pkg/signature/kms/azure v1.10.11/go.mod h1:5L3F5IBcm4TtM38FtkDK1PciPpv0/8FUzUtHeJDiB1Q=
 github.com/sigstore/sigstore/pkg/signature/kms/gcp v1.10.11 h1:nsEPtOecGjtMUDr/RPaVdjpc41o4F2slB2S7vTVU0M4=
 github.com/sigstore/sigstore/pkg/signature/kms/gcp v1.10.11/go.mod h1:axiMakimE/m9VyMfbEZSMlwbtEJdM5lLsV6QtiKrdEM=
-github.com/sigstore/sigstore/pkg/signature/kms/hashivault v1.10.11 h1:5syeW10vktD0b9y7Fznf4Bjjk809rdu43/G/+tLEw9o=
-github.com/sigstore/sigstore/pkg/signature/kms/hashivault v1.10.11/go.mod h1:QS+OjuVD8eAjFvsqXa4N61O+Rt5WFr7G7xb/Uo5cNrs=
+github.com/sigstore/sigstore/pkg/signature/kms/hashivault v1.11.4 h1:YJZI3ar4y9B3nXgXUbmvWNhCLXD0THkiwZcIdSxWZSo=
+github.com/sigstore/sigstore/pkg/signature/kms/hashivault v1.11.4/go.mod h1:jsuF4HqY12POxrPm1OieiUYYBT+6W7zLSQgOYBJQ01U=
 github.com/sirupsen/logrus v1.4.2/go.mod h1:tLMulIdttU9McNUspp0xgXVQah82FyeX6MwdIuYE2rE=
 github.com/spf13/afero v1.15.0 h1:b/YBCLWAJdFWJTN9cLhiXXcD7mzKn9Dm86dNnfyQw1I=
 github.com/spf13/afero v1.15.0/go.mod h1:NC2ByUVxtQs4b3sIUphxK0NioZnmxgyCrfzeuq8lxMg=
