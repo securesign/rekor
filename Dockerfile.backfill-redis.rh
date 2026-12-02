@@ -18,7 +18,7 @@ ARG SERVER_LDFLAGS
 RUN go build -mod=readonly -trimpath -ldflags "$(SERVER_LDFLAGS)" -o backfill-redis ./cmd/backfill-index
 
 # Install stage
-FROM registry.redhat.io/rhel9/redis-6@sha256:8be91b0c3ef06669a5e68a4d8d485e1f97469a3f181ccb806d71bb16127ca889
+FROM registry.redhat.io/rhel9/redis-6@sha256:c077164ab93dd130bf6ad357c9febdb98859ab79554910c8d597325824d8caf9
 COPY --from=build-env /opt/app-root/src/backfill-redis /usr/local/bin/backfill-redis
 COPY LICENSE /licenses/license.txt
 WORKDIR /opt/app-root/src/home
