@@ -35,6 +35,10 @@ import (
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/conv"
 
+	// cavaliergopher/rpm's GPGCheck requires a keyring from this deprecated
+	// package directly; there is no newer release that migrated off it.
+	"golang.org/x/crypto/openpgp" //nolint:staticcheck
+
 	"github.com/sigstore/rekor/pkg/generated/models"
 	"github.com/sigstore/rekor/pkg/log"
 	"github.com/sigstore/rekor/pkg/pki"
@@ -209,9 +213,12 @@ func (v *V001Entry) fetchExternalEntities(_ context.Context) (*pgp.PublicKey, *r
 	}
 
 	// Verify GPG signature
-	keyring, err := keyObj.KeyRing()
+	keyring, err := openpgp.ReadArmoredKeyRing(bytes.NewReader(*v.RPMModel.PublicKey.Content))
 	if err != nil {
-		return nil, nil, &types.InputValidationError{Err: err}
+		keyring, err = openpgp.ReadKeyRing(bytes.NewReader(*v.RPMModel.PublicKey.Content))
+		if err != nil {
+			return nil, nil, &types.InputValidationError{Err: fmt.Errorf("error reading PGP public key: %w", err)}
+		}
 	}
 
 	if _, err := rpmutils.GPGCheck(sigBuffer, keyring); err != nil {

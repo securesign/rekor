@@ -28,3 +28,4 @@ rekor.pub
 *~
 *.test
 vendor/
+.claude/
