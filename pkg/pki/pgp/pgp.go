@@ -22,21 +22,20 @@ import (
 	"crypto/ecdsa"
 	"crypto/ed25519"
 	"crypto/rsa"
+	"crypto/x509"
 	"encoding/hex"
 	"errors"
 	"fmt"
 	"io"
 	"net/http"
 
+	"github.com/ProtonMail/go-crypto/openpgp"
+	"github.com/ProtonMail/go-crypto/openpgp/armor"
+	pgperrors "github.com/ProtonMail/go-crypto/openpgp/errors"
+	"github.com/ProtonMail/go-crypto/openpgp/packet"
 	"github.com/asaskevich/govalidator"
 
-	//TODO: https://github.com/sigstore/rekor/issues/286
-	"golang.org/x/crypto/openpgp"        //nolint:staticcheck
-	"golang.org/x/crypto/openpgp/armor"  //nolint:staticcheck
-	"golang.org/x/crypto/openpgp/packet" //nolint:staticcheck
-
 	"github.com/sigstore/rekor/pkg/pki/identity"
-	"github.com/sigstore/sigstore/pkg/cryptoutils"
 	sigsig "github.com/sigstore/sigstore/pkg/signature"
 )
 
@@ -80,9 +79,7 @@ func NewSignature(r io.Reader) (*Signature, error) {
 	}
 
 	if _, ok := sigPkt.(*packet.Signature); !ok {
-		if _, ok := sigPkt.(*packet.SignatureV3); !ok {
-			return nil, errors.New("valid PGP signature was not detected")
-		}
+		return nil, errors.New("valid PGP signature was not detected")
 	}
 
 	s.signature = inputBuffer.Bytes()
@@ -158,7 +155,10 @@ func (s Signature) Verify(r io.Reader, k interface{}, _ ...sigsig.VerifyOption) 
 		verifyFn = openpgp.CheckArmoredDetachedSignature
 	}
 
-	if _, err := verifyFn(key.key, r, bytes.NewReader(s.signature)); err != nil {
+	// A key or signature past its expiry is still valid proof the holder signed
+	// the data at some point; preserve the pre-migration library's leniency here.
+	if _, err := verifyFn(key.key, r, bytes.NewReader(s.signature), nil); err != nil &&
+		!errors.Is(err, pgperrors.ErrKeyExpired) && !errors.Is(err, pgperrors.ErrSignatureExpired) {
 		return err
 	}
 
@@ -281,14 +281,6 @@ func (k PublicKey) CanonicalValue() ([]byte, error) {
 	return canonicalBuffer.Bytes(), nil
 }
 
-func (k PublicKey) KeyRing() (openpgp.KeyRing, error) {
-	if k.key == nil {
-		return nil, errors.New("PGP public key has not been initialized")
-	}
-
-	return k.key, nil
-}
-
 // EmailAddresses implements the pki.PublicKey interface
 func (k PublicKey) EmailAddresses() []string {
 	var names []string
@@ -327,14 +319,14 @@ func (k PublicKey) Identities() ([]identity.Identity, error) {
 			default:
 				continue
 			}
-			pkixKey, err := cryptoutils.MarshalPublicKeyToDER(pubKey)
+			pkixKey, err := x509.MarshalPKIXPublicKey(pubKey)
 			if err != nil {
 				return nil, err
 			}
 			ids = append(ids, identity.Identity{
 				Crypto:      pubKey,
 				Raw:         pkixKey,
-				Fingerprint: hex.EncodeToString(pk.Fingerprint[:]),
+				Fingerprint: hex.EncodeToString(pk.Fingerprint),
 			})
 		}
 	}

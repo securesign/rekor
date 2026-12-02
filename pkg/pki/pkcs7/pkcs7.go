@@ -229,7 +229,7 @@ func (k PublicKey) Subjects() []string {
 // Identities implements the pki.PublicKey interface
 func (k PublicKey) Identities() ([]identity.Identity, error) {
 	// pkcs7 structure may contain both a key and certificate chain
-	pkixKey, err := cryptoutils.MarshalPublicKeyToDER(k.key)
+	pkixKey, err := x509.MarshalPKIXPublicKey(k.key)
 	if err != nil {
 		return nil, err
 	}

@@ -1,4 +1,4 @@
-FROM registry.redhat.io/ubi9/go-toolset:9.9-1796061122@sha256:03becdb9dd4e40dc65cd68fdf2c97e3a9ea513ef68990de6438ce67909c62d5d AS build-cross-platform
+FROM registry.redhat.io/ubi9/go-toolset:9.9-1795320499@sha256:23c7cb17e9c53a65f9ab01f2edf1a4e07c9a9dc2258ed63d69e06925e7cea381 AS build-cross-platform
 ENV APP_ROOT=/opt/app-root \
     GOPATH=/opt/app-root \
     GOFLAGS="-buildvcs=false"
@@ -18,12 +18,12 @@ RUN git update-index --assume-unchanged Dockerfile.rekor-cli.rh && \
     make Makefile.swagger && \
     make -f Build.mak cross-platform
 
-FROM --platform=linux/amd64   quay.io/securesign/rekor-cli@sha256:0b1115af2463a12cd1e8eb5f82eee2c7141e105cf2761baa238ced87712237a9 AS build-amd64
-FROM --platform=linux/arm64   quay.io/securesign/rekor-cli@sha256:1c16413712104a4984710be07815c7b035648e05ef83eaf4fe89712a5c5de05e AS build-arm64
-FROM --platform=linux/ppc64le quay.io/securesign/rekor-cli@sha256:18ed205e575495259d78da4c936fda9c318eb860e726b2774296022de7fbcd74 AS build-ppc64le
-FROM --platform=linux/s390x   quay.io/securesign/rekor-cli@sha256:667b19a6f17ca3b415a07ac614f07715e6fece831813a48fac3f50d809c4bda0 AS build-s390x
+FROM --platform=linux/amd64   quay.io/securesign/rekor-cli@sha256:d7178ded8f069bd5df213990acd03ab81bde55e636ac10344d0d6f199b118596 AS build-amd64
+FROM --platform=linux/arm64   quay.io/securesign/rekor-cli@sha256:6a288619980240fbb840175b3b7b2d0b2c3cce7624ea6684414b71ed362671e5 AS build-arm64
+FROM --platform=linux/ppc64le quay.io/securesign/rekor-cli@sha256:add4bf2b60e0dc7079487f7a75ff0fc9cdefd3c2bbdd330867404b0adc61ae7e AS build-ppc64le
+FROM --platform=linux/s390x   quay.io/securesign/rekor-cli@sha256:e696c1a1279c8e5a209aa7c67539a1b06014dcfea3a09cee52625f57634e1650 AS build-s390x
 
-FROM registry.redhat.io/ubi9/go-toolset:9.9-1796061122@sha256:03becdb9dd4e40dc65cd68fdf2c97e3a9ea513ef68990de6438ce67909c62d5d AS packager
+FROM registry.redhat.io/ubi9/go-toolset:9.9-1795320499@sha256:23c7cb17e9c53a65f9ab01f2edf1a4e07c9a9dc2258ed63d69e06925e7cea381 AS packager
 USER root
 RUN mkdir -p /binaries
 
