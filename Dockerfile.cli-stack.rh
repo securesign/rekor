@@ -1,4 +1,4 @@
-FROM registry.redhat.io/ubi9/go-toolset:9.9-1796030118@sha256:f221d18df2cfd52d604d4329bde77bb938cc3b049ae3061d299c76c84270fdb6 AS build-cross-platform
+FROM registry.redhat.io/ubi9/go-toolset:9.9-1796230037@sha256:4759297bd367dcb2c87c17178049b1c09237ded9ac3b4e43a2b6fec243de225a AS build-cross-platform
 ENV APP_ROOT=/opt/app-root \
     GOPATH=/opt/app-root \
     GOFLAGS="-buildvcs=false"
@@ -27,7 +27,7 @@ FROM --platform=linux/arm64   quay.io/securesign/rekor-cli@sha256:dad67db46feb37
 FROM --platform=linux/ppc64le quay.io/securesign/rekor-cli@sha256:1398811133e032787ac47e9e83e3d64dddc7dd453b0bb1be87550f6ee2f26f03 AS build-ppc64le
 FROM --platform=linux/s390x   quay.io/securesign/rekor-cli@sha256:6356955a896a356da25b4e13383f6036a416667ff33f25ffcc6d2e7d425ff2d5 AS build-s390x
 
-FROM registry.redhat.io/ubi9/go-toolset:9.9-1796030118@sha256:f221d18df2cfd52d604d4329bde77bb938cc3b049ae3061d299c76c84270fdb6 AS packager
+FROM registry.redhat.io/ubi9/go-toolset:9.9-1796230037@sha256:4759297bd367dcb2c87c17178049b1c09237ded9ac3b4e43a2b6fec243de225a AS packager
 USER root
 RUN mkdir -p /binaries
 
