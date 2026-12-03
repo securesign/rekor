@@ -22,10 +22,10 @@ RUN git update-index --assume-unchanged Dockerfile.rekor-cli.rh && \
     make Makefile.swagger && \
     make -f Build.mak cross-platform
 
-FROM --platform=linux/amd64   quay.io/securesign/rekor-cli@sha256:8c5c7cf546a9a69eed47f8a520b60ffe4e1d877ddc509e1ce8870aa454368d41 AS build-amd64
-FROM --platform=linux/arm64   quay.io/securesign/rekor-cli@sha256:dad67db46feb3790dee48b26d16333b0cdcf5376920ecd650be63886082f1652 AS build-arm64
-FROM --platform=linux/ppc64le quay.io/securesign/rekor-cli@sha256:1398811133e032787ac47e9e83e3d64dddc7dd453b0bb1be87550f6ee2f26f03 AS build-ppc64le
-FROM --platform=linux/s390x   quay.io/securesign/rekor-cli@sha256:6356955a896a356da25b4e13383f6036a416667ff33f25ffcc6d2e7d425ff2d5 AS build-s390x
+FROM --platform=linux/amd64   quay.io/securesign/rekor-cli@sha256:1f60ecb80a0aa0b01165a30f41efa2ea558008722f736aaba2263ca9aa02b2a2 AS build-amd64
+FROM --platform=linux/arm64   quay.io/securesign/rekor-cli@sha256:5ffa112f024de6c468966e374fb37d3d143e03941301bfb44f85a169f3210547 AS build-arm64
+FROM --platform=linux/ppc64le quay.io/securesign/rekor-cli@sha256:eb316d9cecc3f57e9bc82d555a5f4066c9b6259767f3d72a6217242fde472033 AS build-ppc64le
+FROM --platform=linux/s390x   quay.io/securesign/rekor-cli@sha256:d26bb5c0f630e6ff18ae3da7ccf5cb5f122786beddb23270a8fa8c8abc3cf81d AS build-s390x
 
 FROM registry.redhat.io/ubi9/go-toolset:9.9-1796230037@sha256:4759297bd367dcb2c87c17178049b1c09237ded9ac3b4e43a2b6fec243de225a AS packager
 USER root
