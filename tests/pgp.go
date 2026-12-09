@@ -23,9 +23,16 @@ import (
 	"io/ioutil"
 	"strings"
 	"testing"
+	"time"
 
-	"golang.org/x/crypto/openpgp"
+	"github.com/ProtonMail/go-crypto/openpgp"
+	"github.com/ProtonMail/go-crypto/openpgp/packet"
 )
+
+// pgpSigningTime pins signing to just after the hardcoded test key's creation,
+// since go-crypto (unlike the deprecated x/crypto/openpgp) refuses to sign
+// with a key whose embedded 2-year expiry has passed relative to wall-clock time.
+var pgpSigningTime = time.Unix(1609946637, 0).Add(time.Hour)
 
 // This was generated with gpg --gen-key, and all defaults.
 // The email is "test@rekor.dev", and the name is Rekor Test.
@@ -167,7 +174,7 @@ func init() {
 
 func SignPGP(b []byte) ([]byte, error) {
 	var buf bytes.Buffer
-	if err := openpgp.DetachSign(&buf, keys[0], bytes.NewReader(b), nil); err != nil {
+	if err := openpgp.DetachSign(&buf, keys[0], bytes.NewReader(b), &packet.Config{Time: func() time.Time { return pgpSigningTime }}); err != nil {
 		return nil, err
 	}
 	return buf.Bytes(), nil
