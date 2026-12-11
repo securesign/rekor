@@ -1,6 +1,6 @@
 # Build stage
 
-FROM registry.redhat.io/ubi9/go-toolset:9.9-1796230037@sha256:4759297bd367dcb2c87c17178049b1c09237ded9ac3b4e43a2b6fec243de225a AS build-env
+FROM registry.redhat.io/ubi9/go-toolset:9.9-1796920965@sha256:87df76b7a413e22ea68c47bf6543ad08137d8842eabfe8c35a40bd13fe59f2c2 AS build-env
 
 ENV CGO_ENABLED=0
 ENV GOFLAGS="-tags=no_openssl"
@@ -20,7 +20,7 @@ ARG SERVER_LDFLAGS
 RUN go build -mod=readonly -trimpath -ldflags "$(SERVER_LDFLAGS)" -o backfill-redis ./cmd/backfill-index
 
 # Install stage
-FROM registry.redhat.io/rhel9/redis-6@sha256:6893fa7f780e94b771132d5236ea30706d806fd56987bf4261783365c582202b
+FROM registry.redhat.io/rhel9/redis-6@sha256:d2a2d30e3058dc2dc6688b927bc0b2ccfe26fb97e076d6863c9f8bf17a6e95f7
 COPY --from=build-env /opt/app-root/src/backfill-redis /usr/local/bin/backfill-redis
 COPY LICENSE /licenses/license.txt
 WORKDIR /opt/app-root/src/home
