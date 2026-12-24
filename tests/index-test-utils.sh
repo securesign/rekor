@@ -23,7 +23,7 @@ make_entries() {
     set -e
     # make 10 unique artifacts and sign each once
     for i in $(seq 0 9) ; do
-        minisign -GW -p $testdir/mini${i}.pub -s $testdir/mini${i}.key
+        minisign -GWE -p $testdir/mini${i}.pub -s $testdir/mini${i}.key
         echo test${i} > $testdir/blob${i}
         minisign -S -s $testdir/mini${i}.key -m $testdir/blob${i}
         local rekor_out=$(rekor-cli --rekor_server $REKOR_ADDRESS upload \

@@ -31,8 +31,10 @@ func TestMinisign(t *testing.T) {
 	keyPath := filepath.Join(t.TempDir(), "minisign.key")
 	pubPath := filepath.Join(t.TempDir(), "minisign.pub")
 
-	// Set an empty password, we have to hit enter twice to confirm
-	e2eutil.Run(t, "\n\n", "minisign", "-G", "-s", keyPath, "-p", pubPath)
+	// Set an empty password, we have to hit enter twice to confirm.
+	// -E keeps the key pair Ed25519: minisign >= 2.0 defaults to SLH-DSA
+	// keys otherwise, which rekor cannot parse.
+	e2eutil.Run(t, "\n\n", "minisign", "-G", "-E", "-s", keyPath, "-p", pubPath)
 
 	// Create a random artifact and sign it.
 	artifactPath := filepath.Join(t.TempDir(), "artifact")
