@@ -261,7 +261,7 @@ initial_checkpoint=$end_index
 
 echo "Adding more entries to the log..."
 for i in $(seq 13 20) ; do
-    minisign -GW -p $testdir/mini${i}.pub -s $testdir/mini${i}.key
+    minisign -GWE -p $testdir/mini${i}.pub -s $testdir/mini${i}.key
     echo test${i} > $testdir/blob${i}
     minisign -S -s $testdir/mini${i}.key -m $testdir/blob${i}
     rekor_out=$(rekor-cli --rekor_server $REKOR_ADDRESS upload \
